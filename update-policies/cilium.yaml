@@ -1,0 +1,21 @@
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImageRepository
+metadata:
+  name: cilium
+spec:
+  provider: generic
+  serviceAccountName: flux
+  image: quay.io/cilium/charts/cilium
+  interval: 12h
+---
+apiVersion: image.toolkit.fluxcd.io/v1
+kind: ImagePolicy
+metadata:
+  name: cilium
+spec:
+  imageRepositoryRef:
+    name: cilium
+  policy:
+    semver:
+      range: ">=1.20.5"
+  digestReflectionPolicy: IfNotPresent

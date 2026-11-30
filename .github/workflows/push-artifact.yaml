@@ -20,6 +20,7 @@ jobs:
       matrix:
         component:
           - cert-manager
+          - cilium
           - cloudnative-pg
           - csi-nfs
           - descheduler
