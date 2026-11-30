@@ -20,11 +20,11 @@ jobs:
           - metallb
     steps:
       - name: Checkout
-        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Flux Mirror CLI
-        uses: fluxcd/flux-mirror/actions/setup@a3c72b650e6da9c321ec16b889257187b76bf469 # v0.11.0
+        uses: fluxcd/flux-mirror/actions/setup@fd8f13223e9a5236017e1a39177de074e6e7cd47 # v0.16.0
       - name: Login to Github Container Registry
-        uses: docker/login-action@650006c6eb7dba73a995cc03b0b2d7f5ca915bee # v4.2.0
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
