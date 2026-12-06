@@ -38,7 +38,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup Flux CLI
-        uses: controlplaneio-fluxcd/distribution/actions/setup@ff8184d78469c742ad5231badbc016341bf68ce9 # v2.10.0
+        uses: controlplaneio-fluxcd/distribution/actions/setup@e461d9057853ad0d86eccca8fcab4799fa0b30b7 # v2.10.1
       - name: Setup Cosign
         uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
       - name: Login to Github Container Registry
@@ -48,7 +48,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Push artifact
-        uses: controlplaneio-fluxcd/distribution/actions/push@ff8184d78469c742ad5231badbc016341bf68ce9 # v2.10.0
+        uses: controlplaneio-fluxcd/distribution/actions/push@e461d9057853ad0d86eccca8fcab4799fa0b30b7 # v2.10.1
         id: push
         with:
           repository: ghcr.io/${{ github.repository }}/${{ matrix.component }}
